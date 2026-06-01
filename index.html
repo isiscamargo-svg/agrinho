@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campo e Cidade: Conexões que Transformam</title>
+    <link rel="stylesheet" href="style.css">
+    </head>
+<body>
+
+    <div class="accessibility-bar" role="complementary" aria-label="Controles de Acessibilidade">
+        <div class="container acc-container">
+            <a href="#main-content" class="skip-link">Ir para o conteúdo principal</a>
+            <div class="acc-buttons">
+                <button id="btn-contrast" aria-label="Alternar Alto Contraste" title="Alto Contraste">◐ Alternar Contraste</button>
+                <button id="btn-font-decrease" aria-label="Diminuir tamanho da fonte" title="Diminuir Fonte">A-</button>
+                <button id="btn-font-increase" aria-label="Aumentar tamanho da fonte" title="Aumentar Fonte">A+</button>
+            </div>
+        </div>
+    </div>
+
+    <header class="main-header">
+        <div class="container header-container">
+            <div class="logo">
+                <span class="logo-bold">Conexão</span><span class="logo-light">Agrinho</span>
+            </div>
+            <nav aria-label="Navegação Principal">
+                <ul class="nav-links">
+                    <li><a href="#problema">O Desafio</a></li>
+                    <li><a href="#solucao">A Solução</a></li>
+                    <li><a href="#conexao">Conexões</a></li>
+                    <li><a href="#galeria">Galeria</a></li>
+                    <li><a href="#dados">Impacto</a></li>
+                    <li><a href="#depoimentos">Histórias</a></li>
+                </ul>
+            </nav>
+            <a href="#cta" class="btn btn-secondary-outline nav-btn">Fazer Parte</a>
+        </div>
+    </header>
+
+    <main id="main-content">
+        
+        <section class="hero-section" aria-labelledby="hero-title">
+            <div class="container hero-container">
+                <div class="hero-content reveal">
+                    <span class="badge">Projeto Interativo Agrinho</span>
+                    <h1 id="hero-title">Campo e Cidade: Conexões que Transformam</h1>
+                    <p class="hero-subtitle">O alimento que nutre a mesa da cidade nasce da dedicação da terra. Descubra como a tecnologia e a educação unem esses dois mundos para criar um futuro sustentável.</p>
+                    <div class="hero-actions">
+                        <a href="#conexao" class="btn btn-primary">Explore as Conexões</a>
+                        <a href="#solucao" class="btn btn-secondary-outline">Saber Mais</a>
+                    </div>
+                </div>
+                <div class="hero-image-placeholder reveal">
+                    <div class="tech-nature-art" aria-hidden="true">
+                        <div class="circle-eco"></div>
+                        <div class="circle-tech"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="problema" class="section-padding bg-light" aria-labelledby="prob-title">
+            <div class="container standard-container">
+                <header class="section-header reveal">
+                    <span class="section-subtitle">O Desafio Atual</span>
+                    <h2 id="prob-title">A Linha Invisível que nos Separa</h2>
+                    <p>Muitas vezes, quem vive na cidade esquece a origem do que consome, enquanto o jovem do campo enfrenta o desafio do isolamento. Esse distanciamento enfraquece nossa identidade social e econômica.</p>
+                </header>
+                <div class="grid-cards row-gap">
+                    <article class="card problem-card reveal">
+                        <h3>Desconexão Cultural</h3>
+                        <p>Crianças urbanas desconhecem o ciclo da água, do plantio e a jornada do alimento até as prateleiras.</p>
+                    </article>
+                    <article class="card problem-card reveal">
+                        <h3>Êxodo Rural</h3>
+                        <p>A falta de percepção de oportunidades tecnológicas afasta as novas gerações do ecossistema agrícola.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="solucao" class="section-padding" aria-labelledby="sol-title">
+            <div class="container standard-container">
+                <div class="dual-layout">
+                    <div class="dual-content reveal">
+                        <span class="section-subtitle">Nossa Resposta</span>
+                        <h2 id="sol-title">Construindo Pontes de Conhecimento</h2>
+                        <p>Através da educação básica e metodologias ativas baseadas no conceito Agrinho, provocamos estudantes a repensar a relação campo-cidade.</p>
+                        <p>Unimos a sabedoria tradicional dos produtores rurais às inovações tecnológicas digitais da cidade, promovendo a empatia, o empreendedorismo e o desenvolvimento sustentável integrado.</p>
+                    </div>
+                    <div class="dual-visual reveal">
+                        <div class="solution-box">
+                            <span class="highlight-text">Educação + Tecnologia + Sustentabilidade</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="conexao" class="section-padding bg-light" aria-labelledby="conexao-title">
+            <div class="container standard-container">
+                <header class="section-header reveal">
+                    <span class="section-subtitle">Ecossistema Conectado</span>
+                    <h2 id="conexao-title">Eixos de Interdependência</h2>
+                    <p>Clique nos tópicos abaixo para entender como as frentes de trabalho geram valor mútuo para ambas as realidades.</p>
+                </header>
+                
+                <div class="tabs-wrapper reveal">
+                    <div class="tab-buttons-list" role="tablist" aria-label="Eixos de Conexão">
+                        </div>
+                    <div class="tab-panels-container">
+                        </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="galeria" class="section-padding" aria-labelledby="galeria-title">
+            <div class="container standard-container">
+                <header class="section-header reveal">
+                    <span class="section-subtitle">Transformação Prática</span>
+                    <h2 id="galeria-title">Projetos que Inspiram</h2>
+                    <p>Veja iniciativas escolares e comunitárias que transformaram realidades locais integrando saberes rurais e urbanos.</p>
+                </header>
+                
+                <div id="gallery-grid" class="gallery-layout reveal">
+                    </div>
+            </div>
+        </section>
+
+        <section id="dados" class="section-padding bg-dark text-white" aria-labelledby="dados-title">
+            <div class="container standard-container">
+                <header class="section-header text-center reveal">
+                    <h2 id="dados-title">O Impacto em Números</h2>
+                    <p>A força da união expressa em dados reais de conscientização e engajamento social.</p>
+                </header>
+                <div id="stats-counter-grid" class="stats-grid reveal">
+                    </div>
+            </div>
+        </section>
+
+        <section id="depoimentos" class="section-padding bg-light" aria-labelledby="dep-title">
+            <div class="container standard-container">
+                <header class="section-header reveal">
+                    <span class="section-subtitle">Vozes do Impacto</span>
+                    <h2 id="dep-title">Histórias de quem Vive a Mudança</h2>
+                </header>
+
+                <div class="carousel-container reveal">
+                    <div class="carousel-track-wrapper" aria-live="polite">
+                        <div id="carousel-track" class="carousel-track">
+                            </div>
+                    </div>
+                    
+                    <div class="carousel-controls">
+                        <button id="prev-testimonial" class="btn-carousel" aria-label="Depoimento anterior">❮ Anteriores</button>
+                        <div id="carousel-indicators" class="carousel-indicators" aria-label="Indicadores de slide"></div>
+                        <button id="next-testimonial" class="btn-carousel" aria-label="Próximo depoimento">Próximos ❯</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="cta" class="cta-section section-padding" aria-labelledby="cta-title">
+            <div class="container cta-container reveal">
+                <div class="cta-box">
+                    <h2 id="cta-title">Seja você a ponte dessa transformação!</h2>
+                    <p>Seja você educador, estudante, produtor ou cidadão urbano: suas ideias e ações podem semear um amanhã integrado. Cadastre-se para receber materiais educativos e guias de projetos.</p>
+                    <form id="cta-form" class="cta-form-group">
+                        <div class="input-field-wrapper">
+                            <input type="email" id="user-email" required aria-required="true" placeholder="Digite seu melhor e-mail" aria-label="Seu endereço de e-mail">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Semear Futuro</button>
+                    </form>
+                    <div id="form-feedback" class="form-feedback" aria-live="assertive"></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="main-footer">
+        <div class="container footer-container">
+            <div class="footer-info">
+                <h3>Campo & Cidade</h3>
+                <p>Uma iniciativa pedagógica inspirada no Programa Agrinho para fomentar o desenvolvimento social sustentável através da empatia mútua.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Navegação</h4>
+                <ul>
+                    <li><a href="#problema">O Desafio</a></li>
+                    <li><a href="#solucao">A Solução</a></li>
+                    <li><a href="#conexao">Conexões</a></li>
+                </ul>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Conexão Agrinho. Desenvolvido para fins Educativos e de Impacto Social.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

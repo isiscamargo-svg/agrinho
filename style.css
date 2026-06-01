@@ -1,0 +1,670 @@
+/* ==========================================================================
+   0. CONFIGURAÇÕES IDEAIS & VARIÁVEIS (:root)
+   Abordagem: Design System fluido unindo Natureza (Verdes/Marrons) com Tecnologia (Cianos/Mints).
+   ========================================================================== */
+:root {
+    /* Cores do Tema (Natureza + Tech) */
+    --primary-color: #1b4d3e;       /* Verde Floresta Profundo (Campo/Estabilidade) */
+    --primary-light: #2c7a5f;       /* Verde Médio Suave */
+    --secondary-color: #3d5a80;     /* Azul Tecnológico/Urbano */
+    --accent-color: #e07a5f;        /* Terracota/Argila (Conexão humana e calorosa) */
+    --tech-mint: #52b788;           /* Verde Menta Vibrante (Inovação e Agrotech) */
+    
+    /* Cores Neutras */
+    --bg-light: #f8f9fa;
+    --bg-dark: #122620;
+    --text-dark: #212529;
+    --text-light: #f8f9fa;
+    --text-muted: #6c757d;
+    --white: #ffffff;
+    
+    /* Tipografia Base Fluida (Acessibilidade) */
+    --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --base-font-size: 100%; /* Permite controle via script e respeita o browser */
+    
+    /* Transições & Sombras */
+    --transition-smooth: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+    --shadow-md: 0 4px 15px rgba(0,0,0,0.1);
+    
+    /* Layout */
+    --container-max-width: 1200px;
+}
+
+/* Base de Reset e Acessibilidade */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: var(--base-font-size);
+    font-family: var(--font-main);
+    scroll-behavior: smooth;
+    color: var(--text-dark);
+    background-color: var(--white);
+}
+
+body {
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Utilitários Visuais */
+.container {
+    width: 100%;
+    padding-right: 20px;
+    padding-left: 20px;
+    margin-right: auto;
+    margin-left: auto;
+}
+
+.section-padding {
+    padding: 60px 0;
+}
+
+.bg-light { background-color: var(--bg-light); }
+.bg-dark { background-color: var(--bg-dark); }
+.text-white { color: var(--text-light); }
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+/* Link de Pulo para Teclado/Leitores de Tela */
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: var(--accent-color);
+    color: white;
+    padding: 8px;
+    z-index: 100;
+    transition: top 0.2s;
+}
+.skip-link:focus { top: 0; }
+
+/* ==========================================================================
+   1. BARRA DE ACESSIBILIDADE & HEADER
+   ========================================================================== */
+.accessibility-bar {
+    background-color: #212529;
+    color: var(--text-light);
+    padding: 5px 0;
+    font-size: 0.85rem;
+}
+.acc-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.acc-buttons button {
+    background: transparent;
+    border: 1px solid #495057;
+    color: white;
+    padding: 2px 8px;
+    margin-left: 5px;
+    cursor: pointer;
+    border-radius: 3px;
+    transition: var(--transition-smooth);
+}
+.acc-buttons button:hover, .acc-buttons button:focus {
+    background-color: var(--primary-light);
+    border-color: var(--primary-light);
+}
+
+.main-header {
+    background: var(--white);
+    box-shadow: var(--shadow-sm);
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    padding: 15px 0;
+}
+.header-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+}
+.logo-bold { font-weight: 800; }
+.logo-light { font-weight: 300; color: var(--secondary-color); }
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    list-style: none;
+    gap: 15px;
+}
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 500;
+    transition: var(--transition-smooth);
+    font-size: 0.95rem;
+}
+.nav-links a:hover, .nav-links a:focus {
+    color: var(--primary-light);
+}
+
+.btn {
+    display: inline-block;
+    padding: 10px 24px;
+    border-radius: 3px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    border: 2px solid transparent;
+    text-align: center;
+}
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--white);
+}
+.btn-primary:hover, .btn-primary:focus {
+    background-color: var(--primary-light);
+    transform: translateY(-2px);
+}
+.btn-secondary-outline {
+    border-color: var(--secondary-color);
+    color: var(--secondary-color);
+    background: transparent;
+}
+.btn-secondary-outline:hover, .btn-secondary-outline:focus {
+    background-color: var(--secondary-color);
+    color: var(--white);
+}
+
+/* ==========================================================================
+   2. SEÇÃO HERO
+   ========================================================================== */
+.hero-section {
+    padding: 40px 0;
+    background: linear-gradient(135deg, #f4f7f6 0%, #e8f0ec 100%);
+}
+.hero-container {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+.badge {
+    background-color: var(--accent-color);
+    color: var(--white);
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    display: inline-block;
+    margin-bottom: 15px;
+}
+.hero-content h1 {
+    font-size: 2.2rem;
+    color: var(--primary-color);
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+.hero-subtitle {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    margin-bottom: 30px;
+}
+.hero-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Elemento de UI Abstrato (Natureza + Tech) */
+.tech-nature-art {
+    height: 250px;
+    background: #e2ede8;
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.circle-eco, .circle-tech {
+    position: absolute;
+    border-radius: 50%;
+    mix-blend-mode: multiply;
+    opacity: 0.7;
+}
+.circle-eco {
+    width: 150px;
+    height: 150px;
+    background-color: var(--tech-mint);
+    left: 20%;
+}
+.circle-tech {
+    width: 150px;
+    height: 150px;
+    background-color: var(--secondary-color);
+    right: 20%;
+}
+
+/* ==========================================================================
+   3. PADRONIZAÇÃO DE CORPO (Problema, Solução, Títulos)
+   ========================================================================== */
+.section-header {
+    text-align: center;
+    margin-bottom: 40px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.section-subtitle {
+    color: var(--accent-color);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+}
+.section-header h2 {
+    font-size: 1.8rem;
+    color: var(--primary-color);
+    margin-top: 5px;
+    margin-bottom: 15px;
+}
+
+.grid-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+.card {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 6px;
+    box-shadow: var(--shadow-sm);
+    border-top: 4px solid var(--accent-color);
+    transition: var(--transition-smooth);
+}
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+}
+.card h3 {
+    margin-bottom: 12px;
+    color: var(--primary-color);
+}
+
+/* Layout Duplo (Solução) */
+.dual-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+.solution-box {
+    background: var(--primary-color);
+    color: white;
+    padding: 40px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* ==========================================================================
+   4. ABAS E ACORDEÃO (Eixos de Conexão)
+   ========================================================================== */
+.tabs-wrapper {
+    background: var(--white);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: var(--shadow-sm);
+}
+.tab-buttons-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+.tab-btn {
+    background: var(--bg-light);
+    border: 1px solid #e9ecef;
+    padding: 12px 20px;
+    text-align: left;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: var(--transition-smooth);
+    color: var(--text-dark);
+}
+.tab-btn[aria-selected="true"] {
+    background-color: var(--primary-color);
+    color: var(--white);
+    border-color: var(--primary-color);
+}
+.tab-panel {
+    padding: 15px 5px;
+}
+.tab-panel[hidden] {
+    display: none;
+}
+.tab-panel h3 {
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+/* ==========================================================================
+   5. GALERIA DINÂMICA
+   ========================================================================== */
+.gallery-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+.gallery-item {
+    background: var(--bg-light);
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition-smooth);
+}
+.gallery-item:hover {
+    transform: scale(1.02);
+}
+.gallery-placeholder {
+    height: 200px;
+    background: #ccd5ae;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary-color);
+    font-weight: bold;
+}
+.gallery-item:nth-child(even) .gallery-placeholder {
+    background: #a8dadc;
+}
+.gallery-content {
+    padding: 20px;
+}
+.gallery-content h3 {
+    margin-bottom: 8px;
+    font-size: 1.2rem;
+    color: var(--primary-color);
+}
+.gallery-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    background: #e9ecef;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-top: 10px;
+}
+
+/* ==========================================================================
+   6. DADOS E CONTADORES
+   ========================================================================== */
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+    text-align: center;
+}
+.stat-box .number {
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--tech-mint);
+    display: block;
+    margin-bottom: 5px;
+}
+.stat-box p {
+    font-size: 1rem;
+    color: #cbd5e1;
+}
+
+/* ==========================================================================
+   7. CARROSSEL DE DEPOIMENTOS
+   ========================================================================== */
+.carousel-container {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+    overflow: hidden;
+}
+.carousel-track-wrapper {
+    overflow: hidden;
+    width: 100%;
+}
+.carousel-track {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+    width: 100%;
+}
+.testimonial-slide {
+    min-width: 100%;
+    box-sizing: border-box;
+    padding: 30px;
+    background: var(--white);
+    border-radius: 8px;
+    text-align: center;
+}
+.testimonial-quote {
+    font-style: italic;
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    color: var(--text-dark);
+}
+.testimonial-author {
+    font-weight: bold;
+    color: var(--primary-color);
+}
+.testimonial-role {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+.carousel-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+.btn-carousel {
+    background: transparent;
+    border: 1px solid var(--secondary-color);
+    color: var(--secondary-color);
+    padding: 8px 16px;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 4px;
+    transition: var(--transition-smooth);
+}
+.btn-carousel:hover {
+    background: var(--secondary-color);
+    color: white;
+}
+.carousel-indicators {
+    display: flex;
+    gap: 8px;
+}
+.indicator-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #cbd5e1;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+.indicator-dot.active {
+    background: var(--primary-color);
+    transform: scale(1.2);
+}
+
+/* ==========================================================================
+   8. CTA & FORMULÁRIO (Microinterações)
+   ========================================================================== */
+.cta-box {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--bg-dark) 100%);
+    color: white;
+    padding: 40px 20px;
+    border-radius: 12px;
+    text-align: center;
+}
+.cta-box h2 { font-size: 2rem; margin-bottom: 15px; }
+.cta-box p { margin-bottom: 30px; max-width: 600px; margin-left: auto; margin-right: auto; }
+
+.cta-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 500px;
+    margin: 0 auto;
+}
+.input-field-wrapper {
+    width: 100%;
+}
+.cta-form-group input[type="email"] {
+    width: 100%;
+    padding: 14px;
+    border: 2px solid transparent;
+    border-radius: 4px;
+    font-size: 1rem;
+    transition: var(--transition-smooth);
+}
+.cta-form-group input[type="email"]:focus {
+    outline: none;
+    border-color: var(--tech-mint);
+    box-shadow: 0 0 10px rgba(82, 183, 136, 0.4);
+}
+.form-feedback {
+    margin-top: 15px;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+.form-feedback.success { color: var(--tech-mint); }
+.form-feedback.loading { color: #f1c40f; }
+
+/* Rodapé */
+.main-footer {
+    background: #111;
+    color: #aaa;
+    padding: 40px 0 20px 0;
+    font-size: 0.9rem;
+}
+.footer-container {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+.footer-links ul {
+    list-style: none;
+}
+.footer-links a {
+    color: #aaa;
+    text-decoration: none;
+    transition: var(--transition-smooth);
+}
+.footer-links a:hover { color: white; }
+.footer-bottom {
+    border-top: 1px solid #222;
+    padding-top: 20px;
+    text-align: center;
+    font-size: 0.8rem;
+}
+
+/* ==========================================================================
+   9. ANIMAÇÕES (Scroll Reveal e Feedbacks)
+   ========================================================================== */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ==========================================================================
+   10. CLASSE DE ALTO CONTRASTE (Acessibilidade)
+   ========================================================================== */
+body.high-contrast {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+}
+body.high-contrast :not(.btn) {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+    border-color: #ffffff !important;
+}
+body.high-contrast .btn, 
+body.high-contrast .tab-btn[aria-selected="true"] {
+    background-color: #ffff00 !important;
+    color: #000000 !important;
+    border: 2px solid #ffff00 !important;
+    font-weight: bold !important;
+}
+body.high-contrast input {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+}
+
+/* ==========================================================================
+   11. MEDIA QUERIES (Abordagem Mobile-First -> Desktop)
+   ========================================================================== */
+@media (min-width: 768px) {
+    .container { max-width: var(--container-max-width); }
+    .section-padding { padding: 90px 0; }
+    
+    .header-container {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+    .nav-btn { display: inline-block; }
+    
+    .hero-container {
+        flex-direction: row;
+        align-items: center;
+    }
+    .hero-content, .hero-image-placeholder {
+        flex: 1;
+    }
+    .hero-content h1 { font-size: 3.2rem; }
+    .hero-actions { flex-direction: row; }
+    .tech-nature-art { height: 400px; }
+    
+    .grid-cards { grid-template-columns: repeat(2, 1fr); }
+    
+    .dual-layout {
+        flex-direction: row;
+        align-items: center;
+    }
+    .dual-content, .dual-visual { flex: 1; }
+    .solution-box { padding: 80px 40px; }
+    
+    .tab-buttons-list {
+        flex-direction: row;
+        justify-content: center;
+    }
+    
+    .gallery-layout { grid-template-columns: repeat(3, 1fr); }
+    .stats-grid { grid-template-columns: repeat(3, 1fr); }
+    
+    .cta-form-group { flex-direction: row; }
+    .cta-form-group input[type="email"] { flex: 1; }
+    
+    .footer-container {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+}
